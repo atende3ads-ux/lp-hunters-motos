@@ -1,6 +1,6 @@
 # Hunters Motos
 
-> Loja de scooters, bikes e triciclo elétricos na Barra da Tijuca, Rio de Janeiro.
+> Loja de scooters e triciclo elétricos na Barra da Tijuca, Rio de Janeiro.
 
 ## Página oficial
 
@@ -9,7 +9,7 @@
 ## Informações confirmadas
 
 - Nome: Hunters Motos
-- Produtos apresentados: scooters elétricas, bikes elétricas e triciclo elétrico
+- Produtos apresentados: scooters elétricas (X13, Fyron e Tank) e triciclo elétrico
 - Atendimento presencial e test drive: Barra da Tijuca, Rio de Janeiro
 - Endereço: Av. das Américas, 3939, Bloco 1, Loja E, Barra da Tijuca, Rio de Janeiro, RJ, CEP 22631-003
 - Horário: segunda a sexta, das 10h às 18h; sábado, das 10h às 16h; domingo, fechado

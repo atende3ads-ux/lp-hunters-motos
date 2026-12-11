@@ -2,10 +2,10 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home2/hg3ads37/produto.huntersmotos.com.br/
-    - /bin/mkdir -p "$DEPLOYPATH/black-friday" "$DEPLOYPATH/assets/css" "$DEPLOYPATH/assets/js" "$DEPLOYPATH/assets/images/products"
-    - /bin/cp -f .htaccess sitemap.xml "$DEPLOYPATH"
-    - /bin/cp -f black-friday/index.html "$DEPLOYPATH/black-friday/index.html"
-    - /bin/cp -f assets/css/black-friday.css "$DEPLOYPATH/assets/css/black-friday.css"
-    - /bin/cp -f assets/js/main-black-friday.min.js "$DEPLOYPATH/assets/js/main-black-friday.min.js"
-    - /bin/cp -f assets/images/black-friday-hunters.png "$DEPLOYPATH/assets/images/black-friday-hunters.png"
-    - /bin/cp -f assets/images/products/tank-g11-side-black-friday.webp assets/images/products/vezz-black-friday.webp "$DEPLOYPATH/assets/images/products/"
+    - /bin/mkdir -p "$DEPLOYPATH/assets/css" "$DEPLOYPATH/assets/js" "$DEPLOYPATH/assets/fonts" "$DEPLOYPATH/assets/images/products"
+    - /bin/cp -f index.html .htaccess sitemap.xml robots.txt llms.txt llm.txt "$DEPLOYPATH"
+    - /bin/cp -f assets/css/styles.min.css "$DEPLOYPATH/assets/css/"
+    - /bin/cp -f assets/js/main.min.js "$DEPLOYPATH/assets/js/"
+    - /bin/cp -f assets/fonts/Figtree-Variable.woff2 "$DEPLOYPATH/assets/fonts/"
+    - /bin/cp -f assets/images/*.webp assets/images/*.png assets/images/*.svg "$DEPLOYPATH/assets/images/"
+    - /bin/cp -f assets/images/products/*.webp "$DEPLOYPATH/assets/images/products/"
