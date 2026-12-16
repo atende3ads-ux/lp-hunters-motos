@@ -53,3 +53,9 @@ O script de CSP também preserva os hashes dos scripts inline emitidos pela vers
 publicada do GTM. Ao publicar uma nova versão do container, valide novamente no
 Tag Assistant e atualize os hashes listados em `scripts/update-csp-hash.sh` se
 necessário.
+
+## Scooters elétricas
+
+[Protótipo](https://aprovacoes.3ads.com.br/lp-hunters-motos/scooters-eletricas/) com links diretos #x13, #fyron e #tank. A pasta é exclusiva do Pages e fica fora da publicação do cPanel.
+
+Para gerar e conferir o HTML, execute `node scooters-eletricas/build.mjs` com a copy local em `copy/scooters-eletricas.txt`. O formulário abre uma conversa no WhatsApp sem persistência. Antes da campanha, validar a faixa de potência, a indicação de CNH e a integração de leads.

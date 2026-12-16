@@ -1,0 +1,48 @@
+const photos={x13:'x13',fyron:'fyron-fill',tank:'tank-card'}
+const logo='<img width="97" height="58" src="../assets/images/logo-hunters-194.webp" alt="Hunters Motos">'
+const cta='Agendar meu test drive'
+function form(models){
+  return `<form>
+    <label>Nome<input required autocomplete="given-name" placeholder="Seu nome" pattern=".*\\S.*"></label>
+    <label>WhatsApp<input required type="tel" autocomplete="tel" placeholder="(21) 90000-0000" maxlength="20" pattern="(?:[^0-9]*[0-9]){10,13}"></label>
+    <label>Modelo<select required><option value="">Selecione</option>${models.map(m=>`<option>${m.name}</option>`).join('')}</select></label>
+    <button><img src="../assets/images/icon-whatsapp.svg" alt="" width="21" height="21">${cta}</button>
+  </form>`
+}
+function card({id,name,price,specs}){
+  const rows=specs.map(s=>`<li><span><strong>${s.split(':')[0]}:</strong>${s.slice(s.indexOf(':')+1)}</span></li>`)
+  return `<article id="${id}">
+    <img class="photo" src="../assets/images/products/${photos[id]}.webp" alt="Scooter elétrica ${name}">
+    <div class="body">
+      <h3>${name} - <b>${price.split(' a vista')[0]}</b> <small>a vista no dinheiro ou Pix</small></h3>
+      <ul>${rows.slice(0,3).join('')}</ul>
+      <details><summary>Ficha técnica completa</summary><ul>${rows.slice(3).join('')}</ul></details>
+      <a class="btn" href="#agendar" data-model="${name}">${cta}</a>
+    </div>
+  </article>`
+}
+export function page(title,subtitle,models){
+  return `<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Scooters Elétricas | Hunters Motos</title>
+<link rel="stylesheet" href="v2.css?v=1"><script defer src="app.js"></script></head>
+<body><main>
+<section class="cover">
+  <div class="wrap">
+    <header>${logo}<nav>${models.map(m=>`<a href="#${m.id}">${m.name}</a>`).join('')}</nav></header>
+    <div class="intro"><h1>${title.replace('Scooters Elétricas','<em>Scooters Elétricas</em>')}</h1><p>${subtitle}</p></div>
+    ${form(models)}
+  </div>
+</section>
+<section class="catalog wrap">
+  <span class="tag">Scooters Elétricas</span><h2>Compare os modelos</h2>
+  <div class="grid">${models.map(card).join('')}</div>
+</section>
+<section id="agendar"><div class="wrap">
+  <span class="tag">Test Drive na Loja</span><h2>Diga qual modelo chamou sua atenção</h2>
+  ${form(models)}
+</div></section>
+</main><footer><div class="wrap">${logo}<span>Av. das Américas, 3939, Bloco 1, Loja E<br>Barra da Tijuca · Rio de Janeiro/RJ</span><span>+55 21 98386-8547</span></div></footer>
+</body></html>`
+}
