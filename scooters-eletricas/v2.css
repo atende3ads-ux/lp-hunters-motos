@@ -5,7 +5,7 @@ body{margin:0;font:17px/1.5 Figtree,sans-serif;color:var(--ink)}
 .wrap{width:min(1180px,100% - 40px);margin:auto}
 .cover,footer{background:var(--ink);color:white}
 .cover{position:relative;isolation:isolate;padding-bottom:32px}
-.cover:before{content:"";position:absolute;z-index:-1;inset:0;margin:auto auto 0;top:0;bottom:auto;width:min(100%,1600px);aspect-ratio:2;background:linear-gradient(90deg,#111 0%,#111c 28%,#1118 46%,transparent 64%,transparent 96%,#111),linear-gradient(#0009,transparent 24%,transparent 78%,#111),url(rio/hero.webp) center/cover}
+.cover:before{content:"";position:absolute;z-index:-1;top:0;right:0;width:min(100%,1600px);aspect-ratio:2;background:linear-gradient(90deg,#111 0%,#111e 12%,#111b 32%,#1117 46%,#1112 57%,#1110 67%),linear-gradient(#0009,transparent 24%,transparent 78%,#111),url(rio/hero.webp) center/cover}
 .cover .intro{min-height:calc(min(44vw,704px) - 87px);display:flex;flex-direction:column;justify-content:center;width:50%}
 header,footer .wrap,nav,.btn,button{display:flex;align-items:center;justify-content:space-between;gap:24px}
 header{padding:14px 0;border-bottom:1px solid #fff4}
