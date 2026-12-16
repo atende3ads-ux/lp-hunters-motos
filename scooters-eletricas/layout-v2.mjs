@@ -21,11 +21,32 @@ function card({id,name,price,specs}){
     </div>
   </article>`
 }
+const pageUrl = 'https://aprovacoes.3ads.com.br/lp-hunters-motos/scooters-eletricas/'
+const shareTitle = 'Scooters elétricas na Barra da Tijuca | Hunters Motos'
+const description = 'Compare a X13, a Fyron e a Tank e agende seu test drive na Av. das Américas, no Rio de Janeiro.'
+const imageAlt = 'Scooter X13 da Hunters Motos na orla do Rio de Janeiro, com o Pão de Açúcar ao fundo.'
 export function page(title,subtitle,models){
   return `<!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Scooters Elétricas | Hunters Motos</title>
+<meta name="description" content="${description}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Hunters Motos">
+<meta property="og:url" content="${pageUrl}">
+<meta property="og:title" content="${shareTitle}">
+<meta property="og:description" content="${description}">
+<meta property="og:image" content="${pageUrl}hunters-scooters.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${imageAlt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${shareTitle}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${pageUrl}hunters-scooters.jpg">
+<meta name="twitter:image:alt" content="${imageAlt}">
 <link rel="preload" as="font" type="font/woff2" href="azonix.woff2" crossorigin>
 <link rel="stylesheet" href="v2.css?v=6"><script defer src="app.js?v=2"></script></head>
 <body><main>
