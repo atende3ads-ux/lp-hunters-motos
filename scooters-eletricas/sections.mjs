@@ -54,7 +54,7 @@ const icons = {
   "headset": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 13v-2a8 8 0 0 1 16 0v2\"/><path d=\"M6 18H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h1v6Zm12 0h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-1v6ZM18 18c0 2-2 3-4 3h-2\"/></svg>"
 }
 const url = "https://www.google.com/maps/place/Hunters+Motos+%7C+Scooters+El%C3%A9tricas/@-23.0007255,-43.352311,17z/data=!4m8!3m7!1s0x9bdb300a2e25f7:0x329c6f6d2099edd9!8m2!3d-23.0007255!4d-43.352311!9m1!1b1!16s%2Fg%2F11p9ycds_r?hl=pt-BR"
-const mapurl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.3804628356756!2d-43.356809285433156!3d-23.000577884961708!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9bdac9eb0ab1e5%3A0x9dc4954e50f81941!2sAv.%20das%20Am%C3%A9ricas%2C%203939%20-%20Barra%20da%20Tijuca%2C%20Rio%20de%20Janeiro%20-%20RJ%2C%2022631-003!5e0!3m2!1spt-BR!2sbr!4v1698156497630!5m2!1spt-BR!2sbr"
+const mapurl = "https://www.google.com/maps?cid=3646912312752336345&amp;hl=pt-BR&amp;output=embed"
 
 const benefits = [
   ['key','Test drive','Experimente a scooter antes de comprar e veja se a altura do banco e a posição de dirigir são confortáveis para você.'],
