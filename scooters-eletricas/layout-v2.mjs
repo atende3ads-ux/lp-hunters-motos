@@ -26,7 +26,7 @@ export function page(title,subtitle,models){
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Scooters Elétricas | Hunters Motos</title>
 <link rel="preload" as="font" type="font/woff2" href="azonix.woff2" crossorigin>
-<link rel="stylesheet" href="v2.css?v=4"><script defer src="app.js"></script></head>
+<link rel="stylesheet" href="v2.css?v=5"><script defer src="app.js"></script></head>
 <body><main>
 <section class="cover">
   <div class="wrap">

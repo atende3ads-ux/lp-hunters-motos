@@ -6,23 +6,23 @@ body{margin:0;font:17px/1.5 Figtree,sans-serif;color:var(--ink)}
 .wrap{width:min(1180px,100% - 40px);margin:auto}
 .cover,footer{background:var(--ink);color:white}
 .cover{
-  position:relative;isolation:isolate;overflow:hidden;
-  margin:12px 1.875vw 0;border-radius:min(5.1vw,98px);padding-bottom:32px
+  position:relative;isolation:isolate;--overhang:24px;
+  margin:12px 1.875vw 0;border-radius:min(5.1vw,98px)
 }
 .cover:before{
-  content:"";position:absolute;z-index:-1;inset:0;
+  content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;
   background:linear-gradient(90deg,#111 7%,#111c 25%,#1118 43%,#1110 64%),
     linear-gradient(#0008,transparent 23%,transparent 73%,#111 99%) top/100% min(45.1vw,863px) no-repeat,
     url(rio/hero.webp) right top/min(93.3%,1724px) auto no-repeat
 }
-.cover .wrap{width:min(1180px,86vw)}
+.cover .wrap{display:flow-root;width:min(1180px,86vw)}
 .cover .intro{
   min-height:calc(min(36.67vw,704px) - 87px);display:flex;flex-direction:column;
   justify-content:center;width:55%;padding:36px 0;text-wrap:pretty
 }
 h1 em,h1 span{display:block}
 h1 em,.catalog h2,h3 span,.cover label{font-family:Azonix,Figtree,sans-serif;font-weight:400}
-.cover form{background:#ffffff4f;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:white;box-shadow:none}
+.cover form{margin-bottom:calc(-1 * var(--overhang));background:#ffffff4f;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:white;box-shadow:none}
 .cover label{text-shadow:0 1px 4px #0005}
 @media(min-width:1921px){
   .cover:before{width:1848px;left:auto}
@@ -70,13 +70,13 @@ form{grid-template-columns:1fr 1fr}
 .grid{grid-template-columns:1fr;max-width:600px;margin:auto}
 .cover .intro{width:52%}
 h1 em{font-size:3.45vw}
-.cover:before{top:70px;background-size:100% 100%,100% 49vw,100% auto;background-repeat:no-repeat;background-image:linear-gradient(90deg,#111e,#1119 47%,transparent 65%),linear-gradient(#111,transparent 14%,transparent 79%,#111 97%),url(rio/hero.webp)}
+.cover:before{border-radius:0;top:70px;background-size:100% 100%,100% 49vw,100% auto;background-repeat:no-repeat;background-image:linear-gradient(90deg,#111e,#1119 47%,transparent 65%),linear-gradient(#111,transparent 14%,transparent 79%,#111 97%),url(rio/hero.webp)}
 }
 @media(max-width:700px){
 body,p{font-size:16px}
 header img{width:72px;height:44px}
 nav{gap:14px;font-size:15px}
-.cover{margin:8px;border-radius:30px;padding-bottom:20px}
+.cover{margin:8px;border-radius:30px;--overhang:19px}
 .cover .wrap{width:calc(100% - 32px)}
 .cover:before{top:73px;height:min(94vw,430px);background:linear-gradient(#111,transparent 13%,transparent 81%,#111),url(rio/hero.webp) 96% center/auto 100% no-repeat}
 .cover .intro{padding:min(92vw,420px) 0 24px;width:100%}
