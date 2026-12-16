@@ -1,4 +1,3 @@
-const photos={x13:'x13',fyron:'fyron-fill',tank:'tank-card'}
 const logo='<img width="97" height="58" src="../assets/images/logo-hunters-194.webp" alt="Hunters Motos">'
 const cta='Agendar meu test drive'
 function form(models){
@@ -12,7 +11,7 @@ function form(models){
 function card({id,name,price,specs}){
   const rows=specs.map(s=>`<li><span><strong>${s.split(':')[0]}:</strong>${s.slice(s.indexOf(':')+1)}</span></li>`)
   return `<article id="${id}">
-    <img class="photo" src="../assets/images/products/${photos[id]}.webp" alt="Scooter elétrica ${name}">
+    <img class="photo" src="rio/${id}.webp" alt="Scooter elétrica ${name}">
     <div class="body">
       <h3>${name} - <b>${price.split(' a vista')[0]}</b> <small>a vista no dinheiro ou Pix</small></h3>
       <ul>${rows.slice(0,3).join('')}</ul>
@@ -26,7 +25,7 @@ export function page(title,subtitle,models){
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Scooters Elétricas | Hunters Motos</title>
-<link rel="stylesheet" href="v2.css?v=1"><script defer src="app.js"></script></head>
+<link rel="stylesheet" href="v2.css?v=2"><script defer src="app.js"></script></head>
 <body><main>
 <section class="cover">
   <div class="wrap">
