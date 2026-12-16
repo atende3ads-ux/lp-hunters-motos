@@ -1,3 +1,4 @@
+import {sections,locationPanel} from './sections.mjs'
 const logo='<img width="97" height="58" src="../assets/images/logo-hunters-194.webp" alt="Hunters Motos">'
 const cta='Agendar meu test drive'
 function form(models){
@@ -26,7 +27,7 @@ export function page(title,subtitle,models){
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Scooters Elétricas | Hunters Motos</title>
 <link rel="preload" as="font" type="font/woff2" href="azonix.woff2" crossorigin>
-<link rel="stylesheet" href="v2.css?v=5"><script defer src="app.js"></script></head>
+<link rel="stylesheet" href="v2.css?v=6"><script defer src="app.js?v=2"></script></head>
 <body><main>
 <section class="cover">
   <div class="wrap">
@@ -39,10 +40,13 @@ export function page(title,subtitle,models){
   <span class="tag">Scooters Elétricas</span><h2>Compare os modelos</h2>
   <div class="grid">${models.map(card).join('')}</div>
 </section>
+${sections}
 <section id="agendar"><div class="wrap">
   <span class="tag">Test Drive na Loja</span><h2>Diga qual modelo chamou sua atenção</h2>
+  <p>Na loja, você pode comparar a altura do banco, a posição de dirigir e a resposta de cada scooter antes de escolher.</p>
   ${form(models)}
 </div></section>
-</main><footer><div class="wrap">${logo}<span>Av. das Américas, 3939, Bloco 1, Loja E<br>Barra da Tijuca · Rio de Janeiro/RJ</span><span>+55 21 98386-8547</span></div></footer>
+${locationPanel}
+</main><footer><div class="wrap">${logo}<nav aria-label="Atalhos"><a href="#avaliacoes">Depoimentos</a><a href="#duvidas">FAQ</a><a href="#contato">Localização</a></nav><a href="#agendar">Agendar meu test drive ↑</a></div></footer>
 </body></html>`
 }

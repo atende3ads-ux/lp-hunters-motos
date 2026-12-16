@@ -20,3 +20,19 @@ for (const form of document.forms) {
     window.open('https://wa.me/5521983868547?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer')
   }
 }
+
+const daily = document.querySelector('#daily')
+const days = document.querySelector('#days')
+const monthly = document.querySelector('#monthly')
+const reais = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'})
+function updateCost() {
+  if (!daily.value || !daily.validity.valid) {
+    monthly.value = 'Informe um valor diário válido.'
+  } else if (!days.value || !days.validity.valid) {
+    monthly.value = 'Informe de 1 a 31 dias.'
+  } else {
+    monthly.value = reais.format(daily.valueAsNumber * days.valueAsNumber)
+  }
+}
+for (const input of [daily, days]) input.addEventListener('input', updateCost)
+updateCost()
