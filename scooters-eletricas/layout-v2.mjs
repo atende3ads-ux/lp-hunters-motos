@@ -13,7 +13,7 @@ function card({id,name,price,specs}){
   return `<article id="${id}">
     <img class="photo" src="rio/${id}.webp" alt="Scooter elétrica ${name}">
     <div class="body">
-      <h3>${name} - <b>${price.split(' a vista')[0]}</b> <small>a vista no dinheiro ou Pix</small></h3>
+      <h3><span>${name} -</span> <b>${price.split(' a vista')[0]}</b> <small>a vista no dinheiro ou Pix</small></h3>
       <ul>${rows.slice(0,3).join('')}</ul>
       <details><summary>Ficha técnica completa</summary><ul>${rows.slice(3).join('')}</ul></details>
       <a class="btn" href="#agendar" data-model="${name}">${cta}</a>
@@ -25,12 +25,13 @@ export function page(title,subtitle,models){
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Scooters Elétricas | Hunters Motos</title>
-<link rel="stylesheet" href="v2.css?v=3"><script defer src="app.js"></script></head>
+<link rel="preload" as="font" type="font/woff2" href="azonix.woff2" crossorigin>
+<link rel="stylesheet" href="v2.css?v=4"><script defer src="app.js"></script></head>
 <body><main>
 <section class="cover">
   <div class="wrap">
     <header>${logo}<nav>${models.map(m=>`<a href="#${m.id}">${m.name}</a>`).join('')}</nav></header>
-    <div class="intro"><h1>${title.replace('Scooters Elétricas','<em>Scooters Elétricas</em>')}</h1><p>${subtitle}</p></div>
+    <div class="intro"><h1>${title.replace('Scooters Elétricas','<em>Scooters Elétricas</em>').replace('Modelos Sem CNH','<span>Modelos Sem CNH</span>')}</h1><p>${subtitle}</p></div>
     ${form(models)}
   </div>
 </section>
