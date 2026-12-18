@@ -37,7 +37,7 @@
 <link rel="preload" as="image" href="rio/hero.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Figtree-Variable.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="azonix.woff2" crossorigin>
-<link rel="stylesheet" href="v2.css?v=7">
+<link rel="stylesheet" href="v2.css?v=9">
 <script type="text/javascript" data-clarity-project="ytlwefl3i7">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -175,7 +175,7 @@
   ]
 }
 </script>
-<script defer src="app.js?v=3"></script></head>
+<script defer src="app.js?v=4"></script></head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PKMM67CF"
   height="0" width="0" hidden title="Google Tag Manager"></iframe></noscript>
@@ -183,13 +183,7 @@
 <section class="cover">
   <div class="wrap">
     <header><img width="97" height="58" src="../assets/images/logo-hunters-194.webp" alt="Hunters Motos"><nav><a href="#x13" data-model="X13">X13</a><a href="#fyron" data-model="FYRON">FYRON</a><a href="#tank" data-model="TANK">TANK</a></nav></header>
-    <div class="intro"><h1><em>Scooters Elétricas</em> na Barra da Tijuca, RJ: <span>Modelos Sem CNH</span> com Test Drive na Loja</h1><p>Pare de depender de app, ônibus ou carona para os trajetos de todo dia.</p></div>
-    <form id="lead_whatsapp_hero" data-lead-form method="post">
-    <label>Nome<input name="nome" required autocomplete="given-name" placeholder="Seu nome" pattern=".*\S.*"></label>
-    <label>WhatsApp<input name="whatsapp" required type="tel" autocomplete="tel" placeholder="(21) 90000-0000" pattern="(?:[^0-9]*[0-9]){10,13}"></label>
-    <label>Modelo<select name="modelo" required><option value="">Selecione</option><option>X13</option><option>FYRON</option><option>TANK</option></select></label>
-    <button><img src="../assets/images/icon-whatsapp.svg" alt="" width="21" height="21">Agendar meu test drive</button>
-  </form>
+    <div class="intro"><h1><em>Scooters El<span class="acute-e">é</span>tricas</em> na Barra da Tijuca, RJ: <span>Modelos Sem CNH</span> com Test Drive na Loja</h1><p>Pare de depender de app, ônibus ou carona para os trajetos de todo dia.</p></div>
   </div>
 </section>
 <section class="catalog wrap">
@@ -274,11 +268,14 @@
 <section id="agendar"><div class="wrap">
   <span class="tag">Test Drive na Loja</span><h2>Diga qual modelo chamou sua atenção</h2>
   <p>Na loja, você pode comparar a altura do banco, a posição de dirigir e a resposta de cada scooter antes de escolher.</p>
-  <form id="lead_whatsapp_agendar" data-lead-form method="post">
+  <form id="lead_email_agendar" data-lead-form method="post" action="lead.php">
     <label>Nome<input name="nome" required autocomplete="given-name" placeholder="Seu nome" pattern=".*\S.*"></label>
     <label>WhatsApp<input name="whatsapp" required type="tel" autocomplete="tel" placeholder="(21) 90000-0000" pattern="(?:[^0-9]*[0-9]){10,13}"></label>
     <label>Modelo<select name="modelo" required><option value="">Selecione</option><option>X13</option><option>FYRON</option><option>TANK</option></select></label>
-    <button><img loading="lazy" src="../assets/images/icon-whatsapp.svg" alt="" width="21" height="21">Agendar meu test drive</button>
+    <button type="submit">Solicitar test drive</button>
+    <p class="privacy-note">Ao enviar, você autoriza o contato sobre o test drive. Seus dados ficam em backup privado por até 90 dias. <a href="https://huntersmotos.com.br/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+    <input type="hidden" name="request_id" value=""><input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="form-status" role="status" aria-live="polite"></p>
   </form>
 </div></section>
 

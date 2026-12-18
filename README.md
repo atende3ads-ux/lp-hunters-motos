@@ -80,3 +80,9 @@ Após aprovação da prévia e confirmação da URL de produção, confira a con
 `node scooters-eletricas/build.mjs --production` e atualize a CSP novamente.
 O cPanel copia apenas os arquivos de execução, fontes, fotos e banner da LP.
 Depois da publicação, valide HTTPS, cache, CSP, mapa e eventos no Tag Assistant.
+
+## Formulário da página Scooters Elétricas
+
+A página `scooters-eletricas/` tem um único formulário no fim. `lead.php` valida o pedido, grava uma cópia privada em `/home2/hg3ads37/hunters-leads/` e envia por e-mail. A página só mostra sucesso quando a gravação e o transporte local de e-mail aceitam o envio. Falhas ficam registradas para recuperação e novo envio. O aviso do formulário informa retenção de 90 dias e aponta para a política pública da Hunters.
+
+Depois do deploy, confirmar no cPanel a versão e o caminho do PHP, configurar o cron diário para executar `/home2/hg3ads37/hunters-leads-cleanup.php`, testar falha de gravação, falha de e-mail e entrega com dados fictícios em ambiente isolado. Confirmar a chegada na caixa de destino antes de ativar o formulário em produção. Revisar a política de privacidade da Hunters para mencionar o backup e o prazo de retenção.

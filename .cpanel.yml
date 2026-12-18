@@ -10,5 +10,6 @@ deployment:
     - /bin/cp -f assets/images/*.webp assets/images/*.png assets/images/*.svg "$DEPLOYPATH/assets/images/"
     - /bin/cp -f assets/images/products/*.webp "$DEPLOYPATH/assets/images/products/"
     - /bin/mkdir -p "$DEPLOYPATH/scooters-eletricas/rio"
-    - /bin/cp -f scooters-eletricas/index.html scooters-eletricas/v2.css scooters-eletricas/app.js scooters-eletricas/azonix.woff2 scooters-eletricas/hunters-scooters.jpg "$DEPLOYPATH/scooters-eletricas/"
+    - /bin/cp -f scooters-eletricas/index.html scooters-eletricas/v2.css scooters-eletricas/app.js scooters-eletricas/lead.php scooters-eletricas/azonix.woff2 scooters-eletricas/hunters-scooters.jpg "$DEPLOYPATH/scooters-eletricas/"
     - /bin/cp -f scooters-eletricas/rio/*.webp "$DEPLOYPATH/scooters-eletricas/rio/"
+    - /bin/cp -f scooters-eletricas/cleanup-leads.php /home2/hg3ads37/hunters-leads-cleanup.php

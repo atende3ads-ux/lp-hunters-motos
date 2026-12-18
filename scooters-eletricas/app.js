@@ -1,4 +1,3 @@
-const contactUrl = document.querySelector('.floating-whatsapp').href
 const selects = document.querySelectorAll('[data-lead-form] select')
 
 function choose(model) {
@@ -70,14 +69,31 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
     track('lead_form_field_completed', data)
   })
 
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault()
     validate()
     if (!form.reportValidity()) return
-    const data = {form_id: form.id, contact_method: 'whatsapp', model_interest: modelo.value}
-    track('lead_whatsapp_click', data)
-    track('generate_lead', data)
-    window.open(contactUrl, '_blank', 'noopener')
+    const button = form.querySelector('button[type="submit"]')
+    const status = form.querySelector('.form-status')
+    const requestId = form.elements.request_id
+    if (!requestId.value) requestId.value = crypto.randomUUID()
+    button.disabled = true
+    status.textContent = 'Enviando seu pedido...'
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST', body: new FormData(form),
+        headers: {'Accept': 'application/json'}, credentials: 'same-origin'
+      })
+      const result = await response.json().catch(() => null)
+      if (!response.ok || !result?.ok) throw new Error('Falha no envio')
+      status.textContent = 'Pedido recebido. A equipe entrará em contato pelo WhatsApp informado.'
+      track('generate_lead', {form_id: form.id, contact_method: 'email', model_interest: modelo.value})
+      form.reset()
+    } catch {
+      status.textContent = 'Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp.'
+    } finally {
+      button.disabled = false
+    }
   })
 }
 

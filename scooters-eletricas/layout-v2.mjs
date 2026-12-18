@@ -2,11 +2,14 @@ import {sections,locationPanel,contactUrl} from './sections.mjs'
 const logo = (lazy=false) => `<img${lazy ? ' loading="lazy"' : ''} width="97" height="58" src="../assets/images/logo-hunters-194.webp" alt="Hunters Motos">`
 const cta='Agendar meu test drive'
 function form(models,id){
-  return `<form id="${id}" data-lead-form method="post">
+  return `<form id="${id}" data-lead-form method="post" action="lead.php">
     <label>Nome<input name="nome" required autocomplete="given-name" placeholder="Seu nome" pattern=".*\\S.*"></label>
     <label>WhatsApp<input name="whatsapp" required type="tel" autocomplete="tel" placeholder="(21) 90000-0000" pattern="(?:[^0-9]*[0-9]){10,13}"></label>
     <label>Modelo<select name="modelo" required><option value="">Selecione</option>${models.map(m=>`<option>${m.name}</option>`).join('')}</select></label>
-    <button><img ${id === 'lead_whatsapp_agendar' ? 'loading="lazy" ' : ''}src="../assets/images/icon-whatsapp.svg" alt="" width="21" height="21">${cta}</button>
+    <button type="submit">Solicitar test drive</button>
+    <p class="privacy-note">Ao enviar, você autoriza o contato sobre o test drive. Seus dados ficam em backup privado por até 90 dias. <a href="https://huntersmotos.com.br/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+    <input type="hidden" name="request_id" value=""><input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="form-status" role="status" aria-live="polite"></p>
   </form>`
 }
 function card({id,name,price,specs}){
@@ -80,20 +83,19 @@ ${gtm}
 <link rel="preload" as="image" href="rio/hero.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Figtree-Variable.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="azonix.woff2" crossorigin>
-<link rel="stylesheet" href="v2.css?v=7">
+<link rel="stylesheet" href="v2.css?v=9">
 ${clarity}
 <script type="application/ld+json">
 ${JSON.stringify(structuredData,null,2)}
 </script>
-<script defer src="app.js?v=3"></script></head>
+<script defer src="app.js?v=4"></script></head>
 <body>
   ${noscript}
 <main>
 <section class="cover">
   <div class="wrap">
     <header>${logo()}<nav>${models.map(m=>`<a href="#${m.id}" data-model="${m.name}">${m.name}</a>`).join('')}</nav></header>
-    <div class="intro"><h1>${title.replace('Scooters Elétricas','<em>Scooters Elétricas</em>').replace('Modelos Sem CNH','<span>Modelos Sem CNH</span>')}</h1><p>${subtitle}</p></div>
-    ${form(models,'lead_whatsapp_hero')}
+    <div class="intro"><h1>${title.replace('Scooters Elétricas','<em>Scooters El<span class="acute-e">é</span>tricas</em>').replace('Modelos Sem CNH','<span>Modelos Sem CNH</span>')}</h1><p>${subtitle}</p></div>
   </div>
 </section>
 <section class="catalog wrap">
@@ -104,7 +106,7 @@ ${sections}
 <section id="agendar"><div class="wrap">
   <span class="tag">Test Drive na Loja</span><h2>Diga qual modelo chamou sua atenção</h2>
   <p>Na loja, você pode comparar a altura do banco, a posição de dirigir e a resposta de cada scooter antes de escolher.</p>
-  ${form(models,'lead_whatsapp_agendar')}
+  ${form(models,'lead_email_agendar')}
 </div></section>
 ${locationPanel}
 </main><footer><div class="wrap">${logo(true)}<nav aria-label="Atalhos"><a href="#avaliacoes">Depoimentos</a><a href="#duvidas">FAQ</a><a href="#contato">Localização</a></nav><a href="#agendar">Agendar meu test drive ↑</a></div></footer>
