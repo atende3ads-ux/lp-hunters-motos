@@ -56,6 +56,27 @@ necessário.
 
 ## Scooters elétricas
 
-[Protótipo](https://aprovacoes.3ads.com.br/lp-hunters-motos/scooters-eletricas/) com links diretos #x13, #fyron e #tank. A pasta é exclusiva do Pages e fica fora da publicação do cPanel.
+A prévia em `/scooters-eletricas/` usa `noindex,nofollow`. Os links diretos
+`#x13`, `#fyron` e `#tank` selecionam o modelo nos dois formulários.
+O Spark recebe apenas a abertura do link, sem dados pessoais ou mensagem pronta.
 
-Para gerar e conferir o HTML, execute `node scooters-eletricas/build.mjs` com a copy local em `copy/scooters-eletricas.txt`. O formulário abre uma conversa no WhatsApp sem persistência. Antes da campanha, validar a faixa de potência, a indicação de CNH e a integração de leads.
+Edite `scooters-eletricas/conteudo.txt` para alterar a abertura, as ofertas e as
+fichas. O gerador também lê o GTM, Clarity e os dados da loja do HTML da raiz.
+Para reconstruir a prévia e atualizar a CSP das duas páginas, rode na raiz:
+
+```bash
+node scooters-eletricas/build.mjs
+sh scripts/update-csp-hash.sh
+python3 -m http.server 4180 --bind 127.0.0.1
+```
+
+Com o servidor ativo, Chrome e Playwright disponíveis, rode em outro terminal
+`node scripts/review-scooters.cjs /tmp/hunters-prints`. O teste aplica a CSP
+da raiz, intercepta as tags externas e simula a abertura do Spark. Confira
+visualmente os prints e valide as tags reais separadamente.
+
+Após aprovação da prévia e confirmação da URL de produção, confira a constante
+`pageUrl`, o sitemap e os destinos no `.cpanel.yml`. Gere o HTML indexável com
+`node scooters-eletricas/build.mjs --production` e atualize a CSP novamente.
+O cPanel copia apenas os arquivos de execução, fontes, fotos e banner da LP.
+Depois da publicação, valide HTTPS, cache, CSP, mapa e eventos no Tag Assistant.
