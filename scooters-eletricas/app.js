@@ -1,24 +1,84 @@
-const selects = document.querySelectorAll('select')
+const contactUrl = document.querySelector('.floating-whatsapp').href
+const selects = document.querySelectorAll('[data-lead-form] select')
+
 function choose(model) {
-  for (const select of selects) select.value = model
+  for (const select of selects) {
+    select.value = model
+    select.setCustomValidity('')
+  }
 }
+
 function fromLink() {
-  const card = document.getElementById(location.hash.slice(1))
-  if (card?.matches('article')) choose(card.querySelector('[data-model]').dataset.model)
+  const link = document.getElementById(location.hash.slice(1))?.querySelector(':scope > .body > .btn[data-model]')
+  if (link) choose(link.dataset.model)
 }
+
 fromLink()
 window.addEventListener('hashchange', fromLink)
 for (const link of document.querySelectorAll('[data-model]')) {
-  link.onclick = () => choose(link.dataset.model)
+  link.addEventListener('click', () => choose(link.dataset.model))
 }
-for (const select of selects) select.onchange = () => choose(select.value)
-for (const form of document.forms) {
-  form.onsubmit = event => {
-    event.preventDefault()
-    const [name, phone, model] = form.elements
-    const message = `Oi, Hunters! Vi os modelos no site e quero agendar um test drive. Pode me passar os horários?\n\nModelo: ${model.value}\nNome: ${name.value.trim()}\nWhatsApp: ${phone.value}`
-    window.open('https://wa.me/5521983868547?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer')
+
+function maskPhone(field) {
+  const digits = field.value.replace(/\D/g, '')
+  const before = field.value.slice(0, field.selectionStart).replace(/\D/g, '').length
+  // Preserve números longos para que a validação não aceite um número truncado.
+  if (digits.length > 13) return
+  const prefix = digits.length > 11 ? '+' + digits.slice(0, 2) + ' ' : ''
+  const local = prefix ? digits.slice(2) : digits
+  const split = local.length === 11 ? 7 : 6
+  let value = local ? '(' + local.slice(0, 2) : ''
+  if (local.length > 2) value += ') ' + local.slice(2, split)
+  if (local.length > split) value += '-' + local.slice(split)
+  field.value = prefix + value
+  let cursor = 0
+  for (let n = 0; n < before && cursor < field.value.length; cursor++) {
+    if (/\d/.test(field.value[cursor])) n++
   }
+  field.setSelectionRange(cursor, cursor)
+}
+
+function track(event, data) {
+  window.dataLayer = window.dataLayer || []
+  const tag = window.gtag || function () { window.dataLayer.push(arguments) }
+  tag('event', event, data)
+}
+
+for (const form of document.querySelectorAll('[data-lead-form]')) {
+  const {nome, whatsapp, modelo} = form.elements
+  // Valide também os valores preenchidos automaticamente pelo navegador.
+  function validate() {
+    nome.setCustomValidity(nome.value.trim() ? '' : 'Informe seu nome.')
+    const digits = whatsapp.value.replace(/\D/g, '')
+    whatsapp.setCustomValidity(/^\d{10,13}$/.test(digits) ? '' : 'Informe o WhatsApp com DDD, de 10 a 13 dígitos.')
+    modelo.setCustomValidity(modelo.value ? '' : 'Selecione um modelo.')
+  }
+
+  form.noValidate = true
+  whatsapp.addEventListener('input', () => maskPhone(whatsapp))
+  modelo.addEventListener('change', () => choose(modelo.value))
+  form.addEventListener('input', validate)
+  form.addEventListener('change', ({target: field}) => {
+    validate()
+    if (!field.name || !field.validity.valid) return
+    const data = {
+      form_id: form.id,
+      field_name: field.name,
+      field_type: field.tagName.toLowerCase()
+    }
+    if (field === modelo) data.model_interest = modelo.value
+    track('lead_form_field_completed', data)
+  })
+
+  form.addEventListener('submit', event => {
+    event.preventDefault()
+    validate()
+    if (!form.reportValidity()) return
+    const data = {form_id: form.id, contact_method: 'whatsapp', model_interest: modelo.value}
+    track('lead_whatsapp_click', data)
+    track('generate_lead', data)
+    window.open(contactUrl, '_blank', 'noopener')
+  })
 }
 
 const daily = document.querySelector('#daily')
@@ -26,7 +86,7 @@ const days = document.querySelector('#days')
 const monthly = document.querySelector('#monthly')
 const reais = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'})
 function updateCost() {
-  if (!daily.value || !daily.validity.valid) {
+  if (!daily.value || !daily.validity.valid || !Number.isFinite(daily.valueAsNumber * 31)) {
     monthly.value = 'Informe um valor diário válido.'
   } else if (!days.value || !days.validity.valid) {
     monthly.value = 'Informe de 1 a 31 dias.'

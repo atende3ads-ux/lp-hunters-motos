@@ -82,7 +82,7 @@ export const sections = `
     <p>Use o resultado para comparar seus gastos de hoje com o preço da scooter, a recarga e a manutenção.</p>
   </div>
   <div class="calculator">
-    <label>Gasto diário (R$)<input id="daily" type="number" inputmode="decimal" min="0" step="0.01" value="40"></label>
+    <label>Gasto diário (R$)<input id="daily" type="number" inputmode="decimal" min="0.01" step="0.01" value="40"></label>
     <label>Dias por mês<input id="days" type="number" inputmode="numeric" min="1" max="31" value="22"></label>
     <div>Gasto mensal com transporte<output for="daily days" id="monthly">R$ 880,00</output></div>
   </div>
@@ -100,12 +100,13 @@ export const sections = `
   <div class="questions">${faq.map(([question,answer])=>`<details name="faq"><summary>${question}</summary><p>${answer}</p></details>`).join('')}</div>
 </section>`
 
+export const contactUrl = 'https://spar.3ads.com.br/l/atendimento-hunters-43r8'
 export const locationPanel = `
 <section class="info wrap split" id="contato">
   <div>${heading('Barra da Tijuca · RJ','Visite a Hunters')}
     <p>Av. das Américas, 3939, Bloco 1, Loja E<br>Barra da Tijuca, Rio de Janeiro, RJ<br>CEP 22631-003</p>
     <p><strong>Horário de atendimento</strong><br>Segunda a sexta, das 10h às 18h<br>Sábado, das 10h às 16h<br>Domingo fechado</p>
-    <p><a href="https://wa.me/5521983868547">+55 21 98386-8547</a> · <a href="https://www.instagram.com/huntersmotos/" target="_blank" rel="noopener">@huntersmotos</a></p>
+    <p><a href="${contactUrl}" data-whatsapp target="_blank" rel="noopener">+55 21 98386-8547</a> · <a href="https://www.instagram.com/huntersmotos/" target="_blank" rel="noopener">@huntersmotos</a></p>
     <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-23.0007255,-43.352311" target="_blank" rel="noopener">Como chegar ↗</a>
   </div>
   <iframe title="Mapa da Hunters Motos na Barra da Tijuca" src="${mapurl}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>

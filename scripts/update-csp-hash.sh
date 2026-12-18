@@ -11,6 +11,12 @@ json_ld_hash=$(
     | openssl base64 -A
 )
 
+scooters_hash=$(
+  perl -0777 -ne 'if (/<script type="application\/ld\+json">(.*?)<\/script>/s) { print $1 }' "$project_dir/scooters-eletricas/index.html" \
+    | openssl dgst -sha256 -binary \
+    | openssl base64 -A
+)
+
 clarity_hash=$(
   perl -0777 -ne 'if (/<script type="text\/javascript" data-clarity-project="ytlwefl3i7">(.*?)<\/script>/s) { print $1 }' "$html_file" \
     | openssl dgst -sha256 -binary \
@@ -27,13 +33,13 @@ google_tracking_hash=$(
 # Revise esta lista se o Tag Assistant apontar novas violações após publicar o container.
 gtm_runtime_hashes="'sha256-H7pzMfBqoZRqslLdePH61aP8y7jGDevYF7LLL4eYsh8=' 'sha256-pSBCwxWCCpjLxdDEeVR7SX8eIUtZutiHLz/snxHdYIA=' 'sha256-Qsg2aGQdqOh3WCUqg7btkPg/2yEjrYqLQObVT8uBZ/Y=' 'sha256-wy1udmys4ev2YfWvlSrVGhmL3upSvMOxbaYlRihLYYg='"
 
-if [ -z "$json_ld_hash" ] || [ -z "$clarity_hash" ] || [ -z "$google_tracking_hash" ]; then
+if [ -z "$scooters_hash" ] || [ -z "$json_ld_hash" ] || [ -z "$clarity_hash" ] || [ -z "$google_tracking_hash" ]; then
   printf '%s\n' 'Não foi possível calcular os hashes dos scripts inline.' >&2
   exit 1
 fi
 
-JSON_LD_HASH="$json_ld_hash" CLARITY_HASH="$clarity_hash" GOOGLE_TRACKING_HASH="$google_tracking_hash" GTM_RUNTIME_HASHES="$gtm_runtime_hashes" perl -0pi -e \
-  's/(script-src(?:-elem)? \x27self\x27)(?: \x27sha256-[A-Za-z0-9+\/=]+\x27)+/$1 . " \x27sha256-" . $ENV{JSON_LD_HASH} . "\x27 \x27sha256-" . $ENV{CLARITY_HASH} . "\x27 \x27sha256-" . $ENV{GOOGLE_TRACKING_HASH} . "\x27 " . $ENV{GTM_RUNTIME_HASHES}/ge' \
+SCOOTERS_HASH="$scooters_hash" JSON_LD_HASH="$json_ld_hash" CLARITY_HASH="$clarity_hash" GOOGLE_TRACKING_HASH="$google_tracking_hash" GTM_RUNTIME_HASHES="$gtm_runtime_hashes" perl -0pi -e \
+  's/(script-src(?:-elem)? \x27self\x27)(?: \x27sha256-[A-Za-z0-9+\/=]+\x27)+/$1 . " \x27sha256-" . $ENV{JSON_LD_HASH} . "\x27 \x27sha256-" . $ENV{SCOOTERS_HASH} . "\x27 \x27sha256-" . $ENV{CLARITY_HASH} . "\x27 \x27sha256-" . $ENV{GOOGLE_TRACKING_HASH} . "\x27 " . $ENV{GTM_RUNTIME_HASHES}/ge' \
   "$htaccess_file"
 
 perl -0pi -e \
