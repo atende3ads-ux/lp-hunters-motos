@@ -78,7 +78,10 @@ $recipient = 'huntersmotos.esp@gmail.com';
 $subject = '=?UTF-8?B?' . base64_encode('Novo pedido de test drive | Hunters Motos') . '?=';
 $body = "Novo pedido de test drive\n\nNome: {$record['name']}\nWhatsApp: {$record['phone']}\nModelo: {$record['model']}\nID: {$record['id']}\nData UTC: {$record['created_at']}\n";
 $headers = "From: Hunters Motos <no-reply@produto.huntersmotos.com.br>\r\nContent-Type: text/plain; charset=UTF-8\r\n";
-$sent = function_exists('mail') && @mail($recipient, $subject, $body, $headers);
+$sender = 'no-reply@produto.huntersmotos.com.br';
+// Alinha o remetente do envelope (Return-Path) ao domínio do cabeçalho From.
+// O SPF desse subdomínio precisa autorizar o gateway de saída da hospedagem.
+$sent = function_exists('mail') && @mail($recipient, $subject, $body, $headers, '-f' . $sender);
 $record['status'] = $sent ? 'accepted_by_server' : 'send_failed';
 $record['updated_at'] = gmdate('c');
 $stored = saveRecord($path, $record);
